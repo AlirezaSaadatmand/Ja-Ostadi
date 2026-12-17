@@ -106,7 +106,7 @@ const HomePage: React.FC = () => {
 
   return (
     <div
-      className="mt-20 min-h-screen bg-gradient-to-br from-gray-50 to-white flex flex-col items-center justify-center p-4 sm:p-8 font-sans relative"
+      className="mt-20 min-h-screen bg-gradient-to-br from-gray-50 dark:from-gray-950 to-white dark:to-gray-900 flex flex-col items-center justify-center p-4 sm:p-8 font-sans relative"
       dir="rtl"
     >
       <Header />
@@ -114,11 +114,11 @@ const HomePage: React.FC = () => {
         <ContributorsSection />
       </div>
 
-      <h1 className="my-12 text-3xl  sm:text-4xl pt-20 md:text-5xl lg:text-6xl font-extrabold mb-8 sm:mb-12 text-gray-900 text-center px-4">
+      <h1 className="my-12 text-3xl  sm:text-4xl pt-20 md:text-5xl lg:text-6xl font-extrabold mb-8 sm:mb-12 text-gray-900 dark:text-gray-100 text-center px-4">
         داشبورد جا استادی دانشگاه فسا‍!
       </h1>
 
-      <p className="max-w-xl mb-8 sm:mb-10 text-center text-gray-600 text-base sm:text-lg md:text-xl px-4">
+      <p className="max-w-xl mb-8 sm:mb-10 text-center text-gray-600 dark:text-gray-400 text-base sm:text-lg md:text-xl px-4">
         از بخش های پایین می تونی به قسمت های مختلف دسترسی داشته باشی.
       </p>
 
@@ -130,10 +130,10 @@ const HomePage: React.FC = () => {
             <Wrapper
               key={title}
               {...(!comingSoon && { href: link })}
-              className={`group bg-white rounded-xl shadow-md flex flex-col items-center text-center transition-shadow duration-300 relative ${
+              className={`group bg-white dark:bg-gray-900 rounded-xl shadow-md flex flex-col items-center text-center transition-shadow duration-300 relative ${
                 comingSoon
                   ? "p-6 sm:p-8 lg:p-10 cursor-not-allowed opacity-70"
-                  : "p-6 sm:p-8 lg:p-5 hover:shadow-xl hover:bg-gray-50 cursor-pointer"
+                  : "p-6 sm:p-8 lg:p-5 hover:shadow-xl hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
               }`}
             >
               {comingSoon && (
@@ -142,14 +142,14 @@ const HomePage: React.FC = () => {
                 </span>
               )}
               <div className="mb-4 sm:mb-6">{icon}</div>
-              <h2 className="text-lg sm:text-xl lg:text-base font-semibold mb-2 group-hover:text-indigo-600 transition-colors duration-300">
+              <h2 className="text-lg sm:text-xl lg:text-base font-semibold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors duration-300">
                 {title}
               </h2>
-              <p className="text-gray-600 text-sm sm:text-base lg:text-sm">
+              <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base lg:text-sm">
                 {description}
               </p>
               {!comingSoon && (
-                <span className="mt-4 sm:mt-6 inline-block text-indigo-600 group-hover:underline font-semibold text-sm sm:text-base lg:text-sm">
+                <span className="mt-4 sm:mt-6 inline-block text-indigo-600 dark:text-indigo-400 group-hover:underline font-semibold text-sm sm:text-base lg:text-sm">
                   مشاهده →
                 </span>
               )}

@@ -22,6 +22,7 @@ export const useRoomPdfExportStore = create<RoomPdfExportStore>((set) => ({
 
     try {
       div = document.createElement("div");
+      div.className = "pdf-export-root";
       div.style.width = "100%";
       div.style.background = "#fff";
       div.style.direction = "rtl";

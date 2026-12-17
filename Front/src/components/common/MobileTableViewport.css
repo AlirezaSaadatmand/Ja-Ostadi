@@ -144,3 +144,24 @@
     display: none;
   }
 }
+
+html.dark .mobile-table-toggle {
+  background: #111827;
+  border-color: #374151;
+  color: #d1d5db;
+}
+
+html.dark .mobile-table-toggle:hover {
+  background: #1f2937;
+  border-color: #4b5563;
+}
+
+html.dark .mobile-table-toggle[aria-pressed="true"] {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: #4f46e5;
+  color: #c7d2fe;
+}
+
+html.dark .mobile-table-hint {
+  color: #9ca3af;
+}

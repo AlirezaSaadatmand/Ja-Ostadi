@@ -12,22 +12,24 @@ const DaySelector: React.FC = () => {
         <button
           key={dayMeal.day}
           onClick={() => setSelectedDay(dayMeal)}
-          className={`flex-shrink-0 bg-white rounded-2xl shadow-md w-36 sm:w-44 p-4 text-center border border-gray-100 hover:shadow-lg transition-all mt-1 duration-300
+          className={`flex-shrink-0 bg-white dark:bg-gray-900 rounded-2xl shadow-md w-36 sm:w-44 p-4 text-center border border-gray-100 dark:border-gray-800 hover:shadow-lg transition-all mt-1 duration-300
             ${selectedDay?.day === dayMeal.day ? "ring-2 ring-indigo-400" : ""}`}
         >
-          <h2 className="text-gray-800 font-semibold text-sm mb-1">
+          <h2 className="text-gray-800 dark:text-gray-200 font-semibold text-sm mb-1">
             {dayMeal.day}
           </h2>
-          <h2 className="text-gray-600 text-xs mb-2">{dayMeal.date}</h2>
-          <div className="flex justify-center gap-2 text-gray-500">
+          <h2 className="text-gray-600 dark:text-gray-400 text-xs mb-2">
+            {dayMeal.date}
+          </h2>
+          <div className="flex justify-center gap-2 text-gray-500 dark:text-gray-400">
             {dayMeal?.breakfast?.length ? (
-              <Coffee className="w-5 h-5 text-yellow-600" />
+              <Coffee className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
             ) : null}
             {dayMeal?.lunch?.length ? (
-              <Soup className="w-5 h-5 text-green-600" />
+              <Soup className="w-5 h-5 text-green-600 dark:text-green-400" />
             ) : null}
             {dayMeal?.dinner?.length ? (
-              <Moon className="w-5 h-5 text-indigo-600" />
+              <Moon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             ) : null}
           </div>
         </button>

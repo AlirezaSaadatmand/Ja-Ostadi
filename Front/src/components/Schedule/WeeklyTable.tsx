@@ -54,16 +54,16 @@ const WeeklyTable = forwardRef<HTMLDivElement, WeeklyTableProps>(
     };
 
     const renderNormalTable = () => (
-      <table className="border-collapse bg-white rounded-lg overflow-hidden shadow-sm w-full lg:min-w-[700px] table-fixed">
+      <table className="border-collapse bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm w-full lg:min-w-[700px] table-fixed">
         <thead>
-          <tr className="bg-gray-50">
-            <th className="p-1 sm:p-2 lg:p-5 text-right font-semibold text-gray-700 border-b border-gray-200 text-xs sm:text-sm">
+          <tr className="bg-gray-50 dark:bg-gray-800">
+            <th className="p-1 sm:p-2 lg:p-5 text-right font-semibold text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 text-xs sm:text-sm">
               روز / ساعت
             </th>
             {timeSlots.map((slot) => (
               <th
                 key={slot.key}
-                className="p-1 sm:p-2 lg:p-5 text-center font-semibold text-gray-700 border-b border-gray-200 text-xs sm:text-sm lg:text-base"
+                className="p-1 sm:p-2 lg:p-5 text-center font-semibold text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 text-xs sm:text-sm lg:text-base"
               >
                 {slot.label}
               </th>
@@ -75,9 +75,9 @@ const WeeklyTable = forwardRef<HTMLDivElement, WeeklyTableProps>(
           {days.map((day) => (
             <tr
               key={day}
-              className="hover:bg-gray-50 transition-colors text-center"
+              className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-center"
             >
-              <td className="p-1 sm:p-2 font-medium text-gray-600 bg-gray-50/50 border-b border-gray-200 text-xs sm:text-sm">
+              <td className="p-1 sm:p-2 font-medium text-gray-600 dark:text-gray-400 bg-gray-50/50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700 text-xs sm:text-sm">
                 {day}
               </td>
 
@@ -86,22 +86,22 @@ const WeeklyTable = forwardRef<HTMLDivElement, WeeklyTableProps>(
                 return (
                   <td
                     key={day + slot.key}
-                    className="border-b border-gray-200 h-16 sm:h-20 lg:h-24 transition-colors relative border-l group"
+                    className="border-b border-gray-200 dark:border-gray-700 h-16 sm:h-20 lg:h-24 transition-colors relative border-l group"
                   >
                     {course ? (
                       <div
                         data-table-cell-content
-                        className="absolute inset-0.5 lg:inset-1 bg-indigo-100 border border-indigo-300 rounded lg:rounded-xl p-0.5 sm:p-1 lg:p-2 flex flex-col justify-center"
+                        className="absolute inset-0.5 lg:inset-1 bg-indigo-100 dark:bg-indigo-500/20 border border-indigo-300 dark:border-indigo-500/40 rounded lg:rounded-xl p-0.5 sm:p-1 lg:p-2 flex flex-col justify-center"
                       >
                         <div
                           data-table-text
-                          className="text-[8px] lg:text-sm font-semibold text-indigo-900 truncate leading-tight"
+                          className="text-[8px] lg:text-sm font-semibold text-indigo-900 dark:text-indigo-200 truncate leading-tight"
                         >
                           {course.course.name}
                         </div>
                         <div
                           data-table-text
-                          className="text-[7px] lg:text-sm text-indigo-700 truncate leading-tight sm:block"
+                          className="text-[7px] lg:text-sm text-indigo-700 dark:text-indigo-300 truncate leading-tight sm:block"
                         >
                           {course.instructor.name}
                         </div>
@@ -139,16 +139,16 @@ const WeeklyTable = forwardRef<HTMLDivElement, WeeklyTableProps>(
     );
 
     const renderRotatedTable = () => (
-      <table className="border-collapse bg-white rounded-lg overflow-hidden shadow-sm w-full lg:min-w-[700px] table-fixed">
+      <table className="border-collapse bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm w-full lg:min-w-[700px] table-fixed">
         <thead>
-          <tr className="bg-gray-50">
-            <th className="p-1 sm:p-2 lg:p-5 text-right font-semibold text-gray-700 border-b border-gray-200 text-xs sm:text-sm">
+          <tr className="bg-gray-50 dark:bg-gray-800">
+            <th className="p-1 sm:p-2 lg:p-5 text-right font-semibold text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 text-xs sm:text-sm">
               ساعت / روز
             </th>
             {days.map((day) => (
               <th
                 key={day}
-                className="p-1 sm:p-2 lg:p-5 text-center font-semibold text-gray-700 border-b border-gray-200 text-xs sm:text-sm lg:text-base"
+                className="p-1 sm:p-2 lg:p-5 text-center font-semibold text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 text-xs sm:text-sm lg:text-base"
               >
                 {day}
               </th>
@@ -160,9 +160,9 @@ const WeeklyTable = forwardRef<HTMLDivElement, WeeklyTableProps>(
           {timeSlots.map((slot) => (
             <tr
               key={slot.key}
-              className="hover:bg-gray-50 transition-colors text-center"
+              className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-center"
             >
-              <td className="p-1 sm:p-2 font-medium text-gray-600 bg-gray-50/50 border-b border-gray-200 text-xs sm:text-sm">
+              <td className="p-1 sm:p-2 font-medium text-gray-600 dark:text-gray-400 bg-gray-50/50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700 text-xs sm:text-sm">
                 {slot.label}
               </td>
 
@@ -171,22 +171,22 @@ const WeeklyTable = forwardRef<HTMLDivElement, WeeklyTableProps>(
                 return (
                   <td
                     key={day + slot.key}
-                    className="border-b border-gray-200 h-16 sm:h-20 lg:h-24 transition-colors relative border-l group"
+                    className="border-b border-gray-200 dark:border-gray-700 h-16 sm:h-20 lg:h-24 transition-colors relative border-l group"
                   >
                     {course ? (
                       <div
                         data-table-cell-content
-                        className="absolute inset-0.5 lg:inset-1 bg-indigo-100 border border-indigo-300 rounded lg:rounded-xl p-0.5 sm:p-1 lg:p-2 flex flex-col justify-center"
+                        className="absolute inset-0.5 lg:inset-1 bg-indigo-100 dark:bg-indigo-500/20 border border-indigo-300 dark:border-indigo-500/40 rounded lg:rounded-xl p-0.5 sm:p-1 lg:p-2 flex flex-col justify-center"
                       >
                         <div
                           data-table-text
-                          className="text-[8px] lg:text-sm font-semibold text-indigo-900 truncate leading-tight"
+                          className="text-[8px] lg:text-sm font-semibold text-indigo-900 dark:text-indigo-200 truncate leading-tight"
                         >
                           {course.course.name}
                         </div>
                         <div
                           data-table-text
-                          className="text-[7px] lg:text-sm text-indigo-700 truncate leading-tight sm:block"
+                          className="text-[7px] lg:text-sm text-indigo-700 dark:text-indigo-300 truncate leading-tight sm:block"
                         >
                           {course.instructor.name}
                         </div>
@@ -300,10 +300,10 @@ const WeeklyTable = forwardRef<HTMLDivElement, WeeklyTableProps>(
         </div>
 
         <div className="mb-2 sm:mb-3 lg:mb-6 text-center">
-          <h3 className="text-base sm:text-lg lg:text-2xl font-semibold text-gray-900">
+          <h3 className="text-base sm:text-lg lg:text-2xl font-semibold text-gray-900 dark:text-gray-100">
             برنامه هفتگی
           </h3>
-          <p className="text-gray-600 mt-0.5 lg:mt-1 text-xs sm:text-sm lg:text-base">
+          <p className="text-gray-600 dark:text-gray-400 mt-0.5 lg:mt-1 text-xs sm:text-sm lg:text-base">
             برنامه کلاس‌های هفتگی شما
           </p>
         </div>

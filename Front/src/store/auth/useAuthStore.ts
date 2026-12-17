@@ -34,14 +34,15 @@ interface AuthStore {
 function extractErrorMessage(err: unknown): string {
   if (axios.isAxiosError(err)) {
     const status = err.response?.status;
-    
-    if (status === 409) return "این نام کاربری قبلاً ثبت شده است. لطفاً نام دیگری انتخاب کنید.";
-    if (status === 401) return "نام کاربری یا رمز عبور اشتباه است.";
-    if (status === 429) return "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً بعداً تلاش کنید.";
 
-    const message = (
-      err.response?.data as { message?: string } | undefined
-    )?.message;
+    if (status === 409)
+      return "این نام کاربری قبلاً ثبت شده است. لطفاً نام دیگری انتخاب کنید.";
+    if (status === 401) return "نام کاربری یا رمز عبور اشتباه است.";
+    if (status === 429)
+      return "تعداد تلاش‌ها بیش از حد مجاز است. لطفاً بعداً تلاش کنید.";
+
+    const message = (err.response?.data as { message?: string } | undefined)
+      ?.message;
     if (message) return message;
 
     return err.message;
@@ -71,10 +72,10 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   login: async (username, password) => {
     set({ isLoading: true, error: null });
     try {
-      const res = await api.post<LoginResponse>(
-        `${config.apiUrl}/auth/login`,
-        { username, password }
-      );
+      const res = await api.post<LoginResponse>(`${config.apiUrl}/auth/login`, {
+        username,
+        password,
+      });
 
       const token = res.data.data.token;
       localStorage.setItem(TOKEN_KEY, token);
@@ -99,11 +100,10 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     try {
       const res = await api.post<LoginResponse>(
         `${config.apiUrl}/auth/register`,
-        { username, password }
+        { username, password },
       );
 
-      const token = (res.data?.data as { token?: string } | undefined)
-        ?.token;
+      const token = (res.data?.data as { token?: string } | undefined)?.token;
 
       if (!token) {
         return "created_needs_login";
@@ -141,7 +141,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 
     try {
       const res = await api.get<{ data: AuthStatusData }>(
-        `${config.apiUrl}/auth/status`
+        `${config.apiUrl}/auth/status`,
       );
 
       const data = res.data?.data;

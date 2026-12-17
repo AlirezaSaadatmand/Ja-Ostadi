@@ -216,3 +216,115 @@
     background: #fff;
   }
 }
+
+html.dark .classroom-plan {
+  border-color: #374151;
+}
+
+html.dark .classroom-plan .map-heading {
+  background: #111827;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+html.dark .classroom-plan .map-stage {
+  background-color: #0b1120;
+  background-image: radial-gradient(#374151 0.65px, transparent 0.65px);
+}
+
+html.dark .classroom-plan .plan-outline {
+  fill: #111827;
+  stroke: #6b7280;
+}
+
+html.dark .classroom-plan .corridor-line {
+  stroke: #374151;
+}
+
+html.dark .classroom-plan .room-floor {
+  fill: #3f6212;
+  stroke: #84cc16;
+}
+
+html.dark .classroom-plan .room.unavailable .room-floor {
+  fill: #1f2937;
+  stroke: #4b5563;
+}
+
+html.dark .classroom-plan .room:hover .room-floor,
+html.dark .classroom-plan .room:focus-visible .room-floor {
+  fill: #4d7c0f;
+  stroke: #a3e635;
+}
+
+html.dark .classroom-plan .room.selected .room-floor {
+  fill: #65a30d;
+  stroke: #d9f99d;
+}
+
+html.dark .classroom-plan .room-number {
+  fill: #ecfccb;
+}
+
+html.dark .classroom-plan .door {
+  stroke: #6b7280;
+}
+
+html.dark .classroom-plan .service-floor {
+  fill: #1f2937;
+  stroke: #4b5563;
+}
+
+html.dark .classroom-plan .stairs {
+  fill: #111827;
+  stroke: #4b5563;
+}
+
+html.dark .classroom-plan .stair-line {
+  stroke: #4b5563;
+}
+
+html.dark .classroom-plan .map-controls {
+  background: #111827;
+  border-color: #374151;
+}
+
+html.dark .classroom-plan .map-controls button {
+  background: #111827;
+  color: #d1d5db;
+}
+
+html.dark .classroom-plan .map-controls button:hover {
+  background: #1f2937;
+}
+
+html.dark .classroom-plan .map-caption {
+  background: #111827;
+  border-color: #374151;
+  color: #9ca3af;
+}
+
+html.dark .classroom-plan .map-legend i {
+  border-color: #4b5563;
+}
+
+html.dark .classroom-plan .available-key {
+  background: #3f6212;
+}
+
+html.dark .classroom-plan .selected-key {
+  background: #65a30d;
+  border-color: #d9f99d !important;
+}
+
+html.dark .classroom-plan .unavailable-key {
+  background: #1f2937;
+}
+
+html.dark .classroom-plan path[stroke="#fafcf5"] {
+  stroke: #6b7280;
+}
+
+html.dark .classroom-plan path[stroke="#c3cdb8"] {
+  stroke: #4b5563;
+}

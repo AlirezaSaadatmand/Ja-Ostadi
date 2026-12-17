@@ -31,6 +31,7 @@ export const usePdfExportStore = create<PdfExportStore>((set) => ({
 
     try {
       tempDiv = document.createElement("div");
+      tempDiv.className = "pdf-export-root";
       tempDiv.style.width = "100%";
       tempDiv.style.overflow = "visible";
       tempDiv.style.direction = "rtl";

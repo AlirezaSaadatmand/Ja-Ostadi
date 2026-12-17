@@ -30,22 +30,22 @@ const DepartmentDetailModal: React.FC<DepartmentDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 bg-gray-900/20 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 bg-gray-900/20 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       dir="rtl"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto"
+        className="bg-white dark:bg-gray-900 rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-7 border-b border-gray-200">
+        <div className="p-7 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
               جزئیات دپارتمان
             </h2>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
+              className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
             >
               <svg
                 className="w-6 h-6"
@@ -66,16 +66,16 @@ const DepartmentDetailModal: React.FC<DepartmentDetailModalProps> = ({
 
         <div className="p-7 text-center">
           <div className="mb-6">
-            <Building2 className="w-20 h-20 text-green-600 mx-auto mb-4" />
-            <h3 className="text-3xl font-bold text-gray-900">
+            <Building2 className="w-20 h-20 text-green-600 dark:text-green-400 mx-auto mb-4" />
+            <h3 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
               {department.name}
             </h3>
           </div>
 
-          <div className="space-y-4 text-lg text-gray-700">
+          <div className="space-y-4 text-lg text-gray-700 dark:text-gray-300">
             <p className="flex items-center justify-center">
               <svg
-                className="w-6 h-6 text-indigo-500 ml-2"
+                className="w-6 h-6 text-indigo-500 dark:text-indigo-400 ml-2"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -94,7 +94,7 @@ const DepartmentDetailModal: React.FC<DepartmentDetailModalProps> = ({
             </p>
             <p className="flex items-center justify-center">
               <svg
-                className="w-6 h-6 text-emerald-500 ml-2"
+                className="w-6 h-6 text-emerald-500 dark:text-emerald-400 ml-2"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -113,7 +113,7 @@ const DepartmentDetailModal: React.FC<DepartmentDetailModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-7 border-t border-gray-200 bg-gray-50">
+        <div className="p-7 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               onClick={handleViewCourses}
@@ -130,7 +130,7 @@ const DepartmentDetailModal: React.FC<DepartmentDetailModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="mt-4 w-full bg-gray-200 text-gray-800 px-5 py-3 rounded-lg hover:bg-gray-300 transition-colors font-semibold"
+            className="mt-4 w-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-5 py-3 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-semibold"
           >
             بستن
           </button>

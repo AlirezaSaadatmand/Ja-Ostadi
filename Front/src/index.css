@@ -5,6 +5,14 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   html,
   body,
   div,
@@ -19,5 +27,46 @@
   a,
   li {
     font-family: "Vazirmatn", sans-serif !important;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100;
+  }
+
+  /* Give elements without an explicit border color a readable default in dark mode. */
+  .dark *,
+  .dark ::before,
+  .dark ::after {
+    border-color: theme("colors.gray.700");
+  }
+
+  /* Documents rendered for PDF export must always stay light. */
+  .pdf-export-root {
+    color: #111827;
+    color-scheme: light;
+  }
+
+  .pdf-export-root,
+  .pdf-export-root * {
+    border-color: theme("colors.gray.200");
+  }
+
+  /* Ensure unstyled form controls are readable in dark mode. */
+  :where(html.dark)
+    :where(
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
+          [type="file"]
+        ):not([type="color"]):not([type="button"]):not([type="submit"]):not(
+          [type="reset"]
+        ):not([type="image"]),
+      textarea,
+      select
+    ) {
+    background-color: theme("colors.gray.800");
+    color: theme("colors.gray.100");
+  }
+
+  html.dark ::placeholder {
+    color: theme("colors.gray.500");
   }
 }

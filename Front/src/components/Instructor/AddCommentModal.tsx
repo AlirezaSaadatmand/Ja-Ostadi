@@ -13,7 +13,10 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { useCommentStore } from "../../store/comments/useCommentStore";
-import { sanitizeComment, validateCommentContent } from "../../utils/validation";
+import {
+  sanitizeComment,
+  validateCommentContent,
+} from "../../utils/validation";
 
 interface AddCommentModalProps {
   instructorId: number;
@@ -103,8 +106,7 @@ const AddCommentModal: React.FC<AddCommentModalProps> = ({
   };
 
   const charCount = [...content].length;
-  const canSubmit =
-    !isSubmitting && charCount >= 2 && charCount <= 2000;
+  const canSubmit = !isSubmitting && charCount >= 2 && charCount <= 2000;
 
   const displayName = instructorName?.trim()
     ? `استاد ${instructorName}`
@@ -117,43 +119,45 @@ const AddCommentModal: React.FC<AddCommentModalProps> = ({
       dir="rtl"
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+        className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-gray-200 sticky top-0 bg-white rounded-t-2xl z-10">
-          <h3 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center">
+        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-gray-200 dark:border-gray-700 sticky top-0 bg-white dark:bg-gray-900 rounded-t-2xl z-10">
+          <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center">
             {successMessage ? (
               <>
-                <CheckCircle2 className="w-5 sm:w-6 h-5 sm:h-6 text-green-600 ml-2" />
+                <CheckCircle2 className="w-5 sm:w-6 h-5 sm:h-6 text-green-600 dark:text-green-400 ml-2" />
                 نظر شما ثبت شد
               </>
             ) : (
               <>
-                <Lightbulb className="w-5 sm:w-6 h-5 sm:h-6 text-amber-600 ml-2" />
+                <Lightbulb className="w-5 sm:w-6 h-5 sm:h-6 text-amber-600 dark:text-amber-400 ml-2" />
                 ثبت نظر برای{" "}
-                <span className="text-amber-700 mr-1">{displayName}</span>
+                <span className="text-amber-700 dark:text-amber-300 mr-1">
+                  {displayName}
+                </span>
               </>
             )}
           </h3>
           <button
             onClick={onClose}
             aria-label="بستن"
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
           >
-            <X className="w-5 h-5 text-gray-500" />
+            <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           </button>
         </div>
 
         <div className="p-5 sm:p-6">
           {successMessage ? (
             <div className="text-center py-8 sm:py-10">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-5">
-                <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-green-600" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-green-100 dark:bg-green-500/20 flex items-center justify-center mx-auto mb-5">
+                <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-green-600 dark:text-green-400" />
               </div>
-              <h4 className="text-lg sm:text-xl font-bold text-gray-900 mb-3">
+              <h4 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">
                 با موفقیت ثبت شد
               </h4>
-              <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-md mx-auto mb-6">
+              <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-md mx-auto mb-6">
                 {successMessage}
               </p>
               <button
@@ -165,8 +169,8 @@ const AddCommentModal: React.FC<AddCommentModalProps> = ({
             </div>
           ) : (
             <div className="space-y-5">
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-                <p className="text-sm sm:text-base text-amber-900 font-semibold mb-3 flex items-center">
+              <div className="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-xl p-4">
+                <p className="text-sm sm:text-base text-amber-900 dark:text-amber-200 font-semibold mb-3 flex items-center">
                   <Lightbulb className="w-4 h-4 ml-1.5" />
                   برای اینکه نظرت مفید باشه، به این موارد اشاره کن:
                 </p>
@@ -175,12 +179,12 @@ const AddCommentModal: React.FC<AddCommentModalProps> = ({
                     const Icon = g.icon;
                     return (
                       <div key={g.title} className="flex items-start gap-3">
-                        <Icon className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
+                        <Icon className="w-5 h-5 text-amber-700 dark:text-amber-300 flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-medium text-amber-900">
+                          <p className="text-sm font-medium text-amber-900 dark:text-amber-200">
                             {g.title}
                           </p>
-                          <p className="text-xs sm:text-sm text-amber-800 leading-relaxed">
+                          <p className="text-xs sm:text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
                             {g.text}
                           </p>
                         </div>
@@ -188,9 +192,9 @@ const AddCommentModal: React.FC<AddCommentModalProps> = ({
                     );
                   })}
                 </div>
-                <p className="text-xs sm:text-sm text-amber-800 mt-3 pt-3 border-t border-amber-200">
-                  از نوشتن نظرات کوتاه مثل «خوب بود» یا «بد بود» خودداری کن — این
-                  جملات به بقیه دانشجوها کمک نمی‌کنه.
+                <p className="text-xs sm:text-sm text-amber-800 dark:text-amber-300 mt-3 pt-3 border-t border-amber-200 dark:border-amber-500/30">
+                  از نوشتن نظرات کوتاه مثل «خوب بود» یا «بد بود» خودداری کن —
+                  این جملات به بقیه دانشجوها کمک نمی‌کنه.
                 </p>
               </div>
 
@@ -206,12 +210,12 @@ const AddCommentModal: React.FC<AddCommentModalProps> = ({
                   maxLength={2000}
                   disabled={isSubmitting}
                   autoFocus
-                  className="w-full border border-gray-300 rounded-xl p-3 sm:p-4 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none disabled:bg-gray-50"
+                  className="w-full border border-gray-300 dark:border-gray-600 rounded-xl p-3 sm:p-4 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none disabled:bg-gray-50 dark:disabled:bg-gray-800"
                   dir="rtl"
                 />
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mt-3">
-                  <span className="text-xs sm:text-sm text-gray-500">
+                  <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
                     {charCount} / 2000
                   </span>
 
@@ -220,14 +224,14 @@ const AddCommentModal: React.FC<AddCommentModalProps> = ({
                       type="button"
                       onClick={onClose}
                       disabled={isSubmitting}
-                      className="flex-1 sm:flex-initial px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-lg font-medium transition-colors text-sm sm:text-base"
+                      className="flex-1 sm:flex-initial px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg font-medium transition-colors text-sm sm:text-base"
                     >
                       انصراف
                     </button>
                     <button
                       type="submit"
                       disabled={!canSubmit}
-                      className="flex-1 sm:flex-initial inline-flex items-center justify-center px-4 sm:px-6 py-2 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors text-sm sm:text-base"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center px-4 sm:px-6 py-2 bg-amber-600 hover:bg-amber-700 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors text-sm sm:text-base"
                     >
                       {isSubmitting ? (
                         <>
@@ -245,7 +249,7 @@ const AddCommentModal: React.FC<AddCommentModalProps> = ({
                 </div>
 
                 {(validationError || error) && (
-                  <div className="mt-4 flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-sm">
+                  <div className="mt-4 flex items-center gap-2 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 text-red-700 dark:text-red-300 px-3 py-2 rounded-lg text-sm">
                     <AlertCircle className="w-5 h-5 flex-shrink-0" />
                     <span>{validationError || error}</span>
                   </div>

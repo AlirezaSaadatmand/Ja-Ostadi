@@ -31,9 +31,7 @@ const AdminProtectedRoute = ({ children }: { children: ReactNode }) => {
   if (!hasHydrated) return <FullScreenLoader />;
 
   if (!isAuthenticated) {
-    return (
-      <Navigate to="/auth" replace state={{ from: location.pathname }} />
-    );
+    return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
   }
 
   if (checking || role === null) return <FullScreenLoader />;
@@ -44,7 +42,7 @@ const AdminProtectedRoute = ({ children }: { children: ReactNode }) => {
 };
 
 const FullScreenLoader = () => (
-  <div className="flex min-h-screen items-center justify-center bg-[#FBF8F3]">
+  <div className="flex min-h-screen items-center justify-center bg-[#FBF8F3] dark:bg-gray-950">
     <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#AB8A58] border-t-transparent" />
   </div>
 );

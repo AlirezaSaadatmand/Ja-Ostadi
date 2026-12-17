@@ -29,14 +29,16 @@ const DepartmentsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950" dir="rtl">
       <Header />
 
-      <div className="bg-white shadow-sm border-b lg:mt-20 mt-16">
+      <div className="bg-white dark:bg-gray-900 shadow-sm border-b lg:mt-20 mt-16">
         <div className="max-w-7xl mx-auto px-6 py-10 relative">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900">دپارتمان‌ها</h1>
-            <p className="text-gray-600 mt-3 text-xl">
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100">
+              دپارتمان‌ها
+            </h1>
+            <p className="text-gray-600 dark:text-gray-400 mt-3 text-xl">
               لیست دپارتمان‌ها با جزئیات
             </p>
           </div>
@@ -49,18 +51,18 @@ const DepartmentsPage: React.FC = () => {
             {[...Array(6)].map((_, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl shadow-md p-6 animate-pulse"
+                className="bg-white dark:bg-gray-900 rounded-xl shadow-md p-6 animate-pulse"
               >
-                <div className="h-6 bg-gray-200 rounded w-3/4 mb-4"></div>
-                <div className="h-4 bg-gray-200 rounded w-1/2 mb-2"></div>
-                <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+                <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-4"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-2"></div>
+                <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
               </div>
             ))}
           </div>
         )}
 
         {error && (
-          <div className="text-center py-12 text-red-600">
+          <div className="text-center py-12 text-red-600 dark:text-red-400">
             <p className="text-lg">خطا در بارگذاری دپارتمان‌ها: {error}</p>
           </div>
         )}
@@ -68,7 +70,7 @@ const DepartmentsPage: React.FC = () => {
         {!isLoading && !error && departments.length === 0 && (
           <div className="text-center py-12">
             <svg
-              className="w-20 h-20 text-gray-300 mx-auto mb-4"
+              className="w-20 h-20 text-gray-300 dark:text-gray-600 mx-auto mb-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -80,7 +82,9 @@ const DepartmentsPage: React.FC = () => {
                 d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
               />
             </svg>
-            <p className="text-gray-500 text-lg">هیچ دپارتمانی یافت نشد.</p>
+            <p className="text-gray-500 dark:text-gray-400 text-lg">
+              هیچ دپارتمانی یافت نشد.
+            </p>
           </div>
         )}
 
@@ -90,18 +94,18 @@ const DepartmentsPage: React.FC = () => {
               <div
                 key={dept.id}
                 onClick={() => handleDepartmentClick(dept)}
-                className="group bg-white rounded-xl shadow-md p-8 flex flex-col items-center text-center border border-gray-200 transition-all duration-300 cursor-pointer hover:shadow-xl hover:border-indigo-400 hover:bg-gradient-to-br from-white to-indigo-50"
+                className="group bg-white dark:bg-gray-900 rounded-xl shadow-md p-8 flex flex-col items-center text-center border border-gray-200 dark:border-gray-700 transition-all duration-300 cursor-pointer hover:shadow-xl hover:border-indigo-400 hover:bg-gradient-to-br from-white dark:from-gray-900 to-indigo-50 dark:to-indigo-500/10"
               >
                 <div className="mb-6">
-                  <Building2 className="w-14 h-14 text-green-600 mx-auto" />
+                  <Building2 className="w-14 h-14 text-green-600 dark:text-green-400 mx-auto" />
                 </div>
-                <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
                   {dept.name}
                 </h2>
-                <div className="text-gray-700 text-lg space-y-2">
+                <div className="text-gray-700 dark:text-gray-300 text-lg space-y-2">
                   <p className="flex items-center justify-center">
                     <svg
-                      className="w-6 h-6 text-indigo-500 ml-2"
+                      className="w-6 h-6 text-indigo-500 dark:text-indigo-400 ml-2"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -120,7 +124,7 @@ const DepartmentsPage: React.FC = () => {
                   </p>
                   <p className="flex items-center justify-center">
                     <svg
-                      className="w-6 h-6 text-emerald-500 ml-2"
+                      className="w-6 h-6 text-emerald-500 dark:text-emerald-400 ml-2"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"

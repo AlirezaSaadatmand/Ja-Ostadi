@@ -21,14 +21,8 @@ export default function AuthPage({
   const navigate = useNavigate();
   const location = useLocation();
 
-  const {
-    login,
-    register,
-    isLoading,
-    isAuthenticated,
-    role,
-    checkAuthStatus,
-  } = useAuthStore();
+  const { login, register, isLoading, isAuthenticated, role, checkAuthStatus } =
+    useAuthStore();
 
   const state = (location.state ?? {}) as LocationState;
   const from = state.from ?? "/";
@@ -58,7 +52,11 @@ export default function AuthPage({
     }
 
     const dest =
-      role === "admin" ? "/admin" : from && from !== "/" && from !== "/auth" ? from : "/profile";
+      role === "admin"
+        ? "/admin"
+        : from && from !== "/" && from !== "/auth"
+          ? from
+          : "/profile";
     navigate(dest, { replace: true });
   }, [isAuthenticated, role, isLoading, from, navigate, checkAuthStatus]);
 
@@ -123,7 +121,7 @@ export default function AuthPage({
   };
 
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-[#FBF8F3]/60 px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#AB8A58]/40 focus:border-[#AB8A58] transition disabled:opacity-60";
+    "w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-[#FBF8F3]/60 dark:bg-gray-800 px-4 py-2.5 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#AB8A58]/40 focus:border-[#AB8A58] transition disabled:opacity-60";
 
   const submitClass =
     "w-full rounded-xl bg-[#AB8A58] px-4 py-2.5 text-white font-semibold shadow-[0_4px_14px_-4px_rgba(171,138,88,0.5)] hover:bg-[#96764A] transition disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2";
@@ -131,7 +129,7 @@ export default function AuthPage({
   return (
     <div
       dir="rtl"
-      className="relative min-h-screen bg-[#FBF8F3] font-sans overflow-x-hidden"
+      className="relative min-h-screen bg-[#FBF8F3] dark:bg-gray-950 font-sans overflow-x-hidden"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-[#AB8A58]/10 blur-3xl" />
@@ -142,12 +140,12 @@ export default function AuthPage({
 
       <main className="relative z-10 mx-auto max-w-md px-4 sm:px-6 pt-32 sm:pt-40 pb-16 sm:pb-24">
         <div className="text-center mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#AB8A58]/30 bg-white/70 backdrop-blur px-4 py-1.5 text-xs sm:text-sm font-medium text-[#8B6E42] mb-6">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#AB8A58]/30 bg-white/70 dark:bg-gray-900/70 backdrop-blur px-4 py-1.5 text-xs sm:text-sm font-medium text-[#8B6E42] dark:text-[#D6B98C] mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-[#AB8A58]" />
             دانشگاه فسا
           </span>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-gray-900 mb-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-gray-100 mb-3">
             {tab === "login" ? (
               <>
                 خوش <span className="text-[#AB8A58]">برگشتی</span>
@@ -159,22 +157,22 @@ export default function AuthPage({
             )}
           </h1>
 
-          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
             {tab === "login"
               ? "برای ادامه وارد حساب خودت شو."
               : "ثانیه‌ای بیشتر طول نمی‌کشه."}
           </p>
         </div>
 
-        <div className="rounded-2xl bg-white p-6 sm:p-8 ring-1 ring-gray-200/70 shadow-[0_12px_40px_-12px_rgba(171,138,88,0.15)]">
-          <div className="mb-6 flex rounded-xl bg-[#FBF8F3] p-1 ring-1 ring-gray-200/70">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-6 sm:p-8 ring-1 ring-gray-200/70 dark:ring-gray-700/70 shadow-[0_12px_40px_-12px_rgba(171,138,88,0.15)]">
+          <div className="mb-6 flex rounded-xl bg-[#FBF8F3] dark:bg-gray-950 p-1 ring-1 ring-gray-200/70 dark:ring-gray-700/70">
             <button
               type="button"
               onClick={() => switchTab("login")}
               className={`flex-1 rounded-lg py-2 text-sm font-semibold transition ${
                 tab === "login"
-                  ? "bg-white text-[#8B6E42] shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "bg-white dark:bg-gray-900 text-[#8B6E42] dark:text-[#D6B98C] shadow-sm"
+                  : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
               }`}
             >
               ورود
@@ -184,8 +182,8 @@ export default function AuthPage({
               onClick={() => switchTab("register")}
               className={`flex-1 rounded-lg py-2 text-sm font-semibold transition ${
                 tab === "register"
-                  ? "bg-white text-[#8B6E42] shadow-sm"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "bg-white dark:bg-gray-900 text-[#8B6E42] dark:text-[#D6B98C] shadow-sm"
+                  : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
               }`}
             >
               ثبت‌نام
@@ -195,7 +193,7 @@ export default function AuthPage({
           {tab === "login" && (
             <form onSubmit={onSubmitLogin} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                   نام کاربری
                 </label>
                 <input
@@ -210,7 +208,7 @@ export default function AuthPage({
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                   رمز عبور
                 </label>
                 <div className="relative">
@@ -226,7 +224,7 @@ export default function AuthPage({
                   <button
                     type="button"
                     onClick={() => setShowLoginPw((v) => !v)}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-400"
                     tabIndex={-1}
                   >
                     {showLoginPw ? (
@@ -239,12 +237,19 @@ export default function AuthPage({
               </div>
 
               {formError && (
-                <p className="text-sm font-medium text-red-600 bg-red-50 p-2 rounded-lg text-center" role="alert">
+                <p
+                  className="text-sm font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 p-2 rounded-lg text-center"
+                  role="alert"
+                >
                   {formError}
                 </p>
               )}
 
-              <button type="submit" disabled={isLoading} className={submitClass}>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className={submitClass}
+              >
                 <LogIn className="h-4 w-4" />
                 {isLoading ? "در حال ورود…" : "ورود"}
               </button>
@@ -254,7 +259,7 @@ export default function AuthPage({
           {tab === "register" && (
             <form onSubmit={onSubmitRegister} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                   نام کاربری
                 </label>
                 <input
@@ -269,7 +274,7 @@ export default function AuthPage({
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
                   رمز عبور
                 </label>
                 <div className="relative">
@@ -285,7 +290,7 @@ export default function AuthPage({
                   <button
                     type="button"
                     onClick={() => setShowRegPw((v) => !v)}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-400"
                     tabIndex={-1}
                   >
                     {showRegPw ? (
@@ -298,12 +303,19 @@ export default function AuthPage({
               </div>
 
               {formError && (
-                <p className="text-sm font-medium text-red-600 bg-red-50 p-2 rounded-lg text-center" role="alert">
+                <p
+                  className="text-sm font-medium text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 p-2 rounded-lg text-center"
+                  role="alert"
+                >
                   {formError}
                 </p>
               )}
 
-              <button type="submit" disabled={isLoading} className={submitClass}>
+              <button
+                type="submit"
+                disabled={isLoading}
+                className={submitClass}
+              >
                 <UserPlus className="h-4 w-4" />
                 {isLoading ? "در حال ساخت…" : "ساخت حساب"}
               </button>
@@ -311,7 +323,7 @@ export default function AuthPage({
           )}
         </div>
 
-        <p className="mt-6 text-center text-xs text-gray-500">
+        <p className="mt-6 text-center text-xs text-gray-500 dark:text-gray-400">
           با ادامه، شرایط استفاده را می‌پذیری.
         </p>
       </main>

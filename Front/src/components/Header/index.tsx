@@ -2,6 +2,7 @@ import { useLocation, Link, useNavigate } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { LogIn, LogOut, User as UserIcon, ShieldCheck } from "lucide-react";
 import { useAuthStore } from "../../store/auth/useAuthStore";
+import ThemeToggle from "../common/ThemeToggle";
 
 const headerItems = [
   { label: "برنامه هفتگی", href: "/schedule" },
@@ -20,7 +21,7 @@ const Header = () => {
 
   const menuRef = useRef<HTMLDivElement | null>(null);
   const userMenuRef = useRef<HTMLDivElement | null>(null);
-  
+
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -98,7 +99,7 @@ const Header = () => {
 
   return (
     <header
-      className="w-full bg-white shadow-md fixed top-0 right-0 z-50"
+      className="w-full bg-white dark:bg-gray-900 shadow-md fixed top-0 right-0 z-50"
       dir="rtl"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 py-4 gap-4">
@@ -111,7 +112,7 @@ const Header = () => {
             className="w-10 h-10"
             alt="Ja Ostadi"
           />
-          <p className="text-gray-800 font-bold text-lg hidden sm:block">
+          <p className="text-gray-800 dark:text-gray-200 font-bold text-lg hidden sm:block">
             جا استادی
           </p>
         </Link>
@@ -123,8 +124,8 @@ const Header = () => {
               to={item.href}
               className={`px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
                 isActive(item.href)
-                  ? "bg-blue-50 text-blue-700 shadow"
-                  : "text-gray-700 hover:text-blue-700 hover:bg-gray-100"
+                  ? "bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 shadow"
+                  : "text-gray-700 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-gray-100 dark:hover:bg-gray-800"
               }`}
             >
               {item.label}
@@ -133,28 +134,31 @@ const Header = () => {
         </nav>
 
         <div className="hidden md:flex items-center gap-2 flex-shrink-0">
+          <ThemeToggle />
           {!hasHydrated ? (
-            <div className="w-24 h-9 bg-gray-100 rounded-lg animate-pulse" />
+            <div className="w-24 h-9 bg-gray-100 dark:bg-gray-800 rounded-lg animate-pulse" />
           ) : isAuthenticated ? (
             <div className="relative" ref={userMenuRef}>
               <button
                 type="button"
                 onClick={() => setUserMenuOpen((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 px-2.5 py-1.5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 px-2.5 py-1.5 transition-colors"
               >
                 <span className="w-7 h-7 rounded-full bg-[#AB8A58] text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
                   {initial}
                 </span>
-                <span className="text-sm font-semibold text-gray-800 max-w-[120px] truncate">
+                <span className="text-sm font-semibold text-gray-800 dark:text-gray-200 max-w-[120px] truncate">
                   {username ?? "کاربر"}
                 </span>
               </button>
 
               {userMenuOpen && (
-                <div className="absolute left-0 mt-2 w-52 bg-white rounded-xl border border-gray-200 shadow-lg overflow-hidden py-1">
-                  <div className="px-3 py-2 border-b border-gray-100">
-                    <p className="text-xs text-gray-500">وارد شده با</p>
-                    <p className="text-sm font-semibold text-gray-800 truncate">
+                <div className="absolute left-0 mt-2 w-52 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg overflow-hidden py-1">
+                  <div className="px-3 py-2 border-b border-gray-100 dark:border-gray-800">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      وارد شده با
+                    </p>
+                    <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">
                       {username ?? "کاربر"}
                     </p>
                   </div>
@@ -162,7 +166,7 @@ const Header = () => {
                   <Link
                     to={profileLink}
                     onClick={() => setUserMenuOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
                   >
                     <ProfileIcon className="w-4 h-4 text-[#AB8A58]" />
                     {profileLabel}
@@ -171,7 +175,7 @@ const Header = () => {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 transition-colors"
+                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
                   >
                     <LogOut className="w-4 h-4" />
                     خروج
@@ -197,9 +201,9 @@ const Header = () => {
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Toggle menu"
         >
-          <span className="w-6 h-0.5 bg-gray-800"></span>
-          <span className="w-6 h-0.5 bg-gray-800"></span>
-          <span className="w-6 h-0.5 bg-gray-800"></span>
+          <span className="w-6 h-0.5 bg-gray-800 dark:bg-gray-200"></span>
+          <span className="w-6 h-0.5 bg-gray-800 dark:bg-gray-200"></span>
+          <span className="w-6 h-0.5 bg-gray-800 dark:bg-gray-200"></span>
         </button>
       </div>
 
@@ -209,7 +213,7 @@ const Header = () => {
           menuOpen ? "max-h-[600px] border-t" : "max-h-0"
         }`}
       >
-        <nav className="flex flex-col px-6 py-4 gap-2 bg-white">
+        <nav className="flex flex-col px-6 py-4 gap-2 bg-white dark:bg-gray-900">
           {headerItems.map((item) => (
             <Link
               key={item.href}
@@ -217,15 +221,21 @@ const Header = () => {
               onClick={() => setMenuOpen(false)}
               className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all ${
                 isActive(item.href)
-                  ? "bg-blue-50 text-blue-700"
-                  : "text-gray-700 hover:bg-gray-100"
+                  ? "bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300"
+                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
               }`}
             >
               {item.label}
             </Link>
           ))}
 
-          <div className="mt-2 pt-3 border-t border-gray-200">
+          <div className="mt-2 pt-3 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex items-center justify-between px-4 py-3">
+              <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+                حالت نمایش
+              </span>
+              <ThemeToggle />
+            </div>
             {!hasHydrated ? null : isAuthenticated ? (
               <>
                 <div className="flex items-center gap-2 px-4 py-3">
@@ -233,8 +243,10 @@ const Header = () => {
                     {initial}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs text-gray-500">وارد شده با</p>
-                    <p className="text-sm font-semibold text-gray-800 truncate">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      وارد شده با
+                    </p>
+                    <p className="text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">
                       {username ?? "کاربر"}
                     </p>
                   </div>
@@ -242,7 +254,7 @@ const Header = () => {
                 <Link
                   to={profileLink}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-100"
+                  className="flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                 >
                   <ProfileIcon className="w-4 h-4 text-[#AB8A58]" />
                   {profileLabel}
@@ -250,7 +262,7 @@ const Header = () => {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
+                  className="w-full flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                   خروج

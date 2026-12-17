@@ -8,6 +8,7 @@ import {
 } from "../store/schedule/useScheduleTableStore";
 import { useCourseModalStore } from "../store/schedule/useCourseModalStore";
 import { usePdfExportStore } from "../store/common/usePdfExportStore";
+import { useThemeStore } from "../store/common/useThemeStore";
 
 import DepartmentList from "../components/Schedule/DepartmentList";
 import WeeklyTable from "../components/Schedule/WeeklyTable";
@@ -47,6 +48,7 @@ const WeeklySchedulePage: React.FC = () => {
   const isLoadingTable = useScheduleTableStore((state) => state.isLoading);
 
   const { isExporting, exportPdf } = usePdfExportStore();
+  const theme = useThemeStore((state) => state.theme);
 
   const {
     isOpen: isModalOpen,
@@ -112,12 +114,14 @@ const WeeklySchedulePage: React.FC = () => {
 
   if (isLoadingTable) {
     return (
-      <div className="min-h-screen bg-gray-50" dir="rtl">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950" dir="rtl">
         <Header />
         <div className="flex items-center justify-center h-96">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">در حال بارگذاری برنامه...</p>
+            <p className="mt-4 text-gray-600 dark:text-gray-400">
+              در حال بارگذاری برنامه...
+            </p>
           </div>
         </div>
       </div>
@@ -125,16 +129,16 @@ const WeeklySchedulePage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950" dir="rtl">
       <Header />
 
-      <div className="block md:hidden bg-white shadow-sm border-b mt-16">
+      <div className="block md:hidden bg-white dark:bg-gray-900 shadow-sm border-b mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex items-center justify-center">
           <div className="text-center flex-1">
-            <h1 className="text-2xl sm:text-4xl font-bold text-gray-900">
+            <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100">
               برنامه هفتگی دانشجو
             </h1>
-            <p className="text-gray-600 text-lg sm:text-xl">
+            <p className="text-gray-600 dark:text-gray-400 text-lg sm:text-xl">
               دپارتمان و درس مورد نظر خود را انتخاب کنید
             </p>
           </div>
@@ -170,7 +174,7 @@ const WeeklySchedulePage: React.FC = () => {
             </div>
           </div>
           <div className="lg:w-3/4 flex-grow order-1 lg:order-2">
-            <div className="bg-white rounded-lg shadow-sm overflow-hidden h-full">
+            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-sm overflow-hidden h-full">
               <WeeklyTable
                 days={days}
                 timeSlots={timeSlots}
@@ -194,7 +198,18 @@ const WeeklySchedulePage: React.FC = () => {
         isScheduledCourse={isScheduledCourseInModal}
       />
 
-      <Toaster />
+      <Toaster
+        toastOptions={{
+          style:
+            theme === "dark"
+              ? {
+                  background: "#1f2937",
+                  color: "#f3f4f6",
+                  border: "1px solid #374151",
+                }
+              : undefined,
+        }}
+      />
     </div>
   );
 };

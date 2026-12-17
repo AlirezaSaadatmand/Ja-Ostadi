@@ -43,14 +43,16 @@ const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, meal }) => {
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-lg w-11/12 max-w-md overflow-hidden animate-fadeIn"
+        className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg w-11/12 max-w-md overflow-hidden animate-fadeIn"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b px-4 py-3">
-          <h2 className="text-lg font-bold p-5 text-gray-800">{meal.name}</h2>
+          <h2 className="text-lg font-bold p-5 text-gray-800 dark:text-gray-200">
+            {meal.name}
+          </h2>
           <button
             onClick={onClose}
-            className="text-gray-600 hover:text-gray-800"
+            className="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
           >
             <X className="w-5 h-5" />
           </button>
@@ -63,12 +65,12 @@ const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, meal }) => {
             className="w-full h-48 object-cover rounded-lg"
           />
         ) : (
-          <div className="w-full h-48 flex items-center justify-center bg-gray-200 text-gray-600 rounded-lg">
+          <div className="w-full h-48 flex items-center justify-center bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-lg">
             عکس این غذا رو نداریم
           </div>
         )}
 
-        <div className="p-4 text-sm text-gray-700 space-y-1">
+        <div className="p-4 text-sm text-gray-700 dark:text-gray-300 space-y-1">
           <p>جزئیات: {meal.description || "—"}</p>
           <p>قیمت: {meal.price ? `${meal.price} ریال` : "—"}</p>
           <p>مکان: {meal.place || "—"}</p>
@@ -79,12 +81,12 @@ const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, meal }) => {
             {meal.rating && meal.rating > 0 ? (
               <>
                 <StarRatingDisplay rating={meal.rating} />
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-gray-500 dark:text-gray-400">
                   ({meal.rating.toFixed(1)})
                 </span>
               </>
             ) : (
-              <span className="text-gray-500 text-sm">
+              <span className="text-gray-500 dark:text-gray-400 text-sm">
                 هنوز کسی امتیاز نداده
               </span>
             )}
@@ -94,7 +96,7 @@ const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, meal }) => {
         <div className="border-t px-4 py-3">
           {!meal.commented ? (
             <>
-              <p className="text-center text-gray-700 text-sm mb-2">
+              <p className="text-center text-gray-700 dark:text-gray-300 text-sm mb-2">
                 امتیاز خود را انتخاب کنید:
               </p>
               <div className="flex justify-center flex-row-reverse space-x-2 space-x-reverse text-yellow-400">
@@ -108,7 +110,7 @@ const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, meal }) => {
                         className={`text-4xl cursor-pointer transition-colors ${
                           (hoverRating || rating) >= index
                             ? "text-yellow-400"
-                            : "text-gray-300"
+                            : "text-gray-300 dark:text-gray-600"
                         }`}
                         onClick={() => setRating(index)}
                         onMouseEnter={() => setHoverRating(index)}
@@ -121,7 +123,9 @@ const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, meal }) => {
               </div>
 
               {error && (
-                <p className="text-center text-red-500 text-sm mt-1">{error}</p>
+                <p className="text-center text-red-500 dark:text-red-400 text-sm mt-1">
+                  {error}
+                </p>
               )}
 
               <textarea
@@ -141,7 +145,7 @@ const MealModal: React.FC<MealModalProps> = ({ isOpen, onClose, meal }) => {
               </button>
             </>
           ) : (
-            <p className="text-center text-green-600 font-medium py-4">
+            <p className="text-center text-green-600 dark:text-green-400 font-medium py-4">
               نظر شما قبلاً ارسال شده است ✔️
             </p>
           )}

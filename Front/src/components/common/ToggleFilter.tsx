@@ -14,14 +14,14 @@ const ToggleFilter: React.FC<ToggleFilterProps> = ({
 
   return (
     <div
-      className="flex rounded-lg bg-gray-100 p-0.5 sm:p-1 text-xs sm:text-sm font-medium text-gray-700 shadow-inner"
+      className="flex rounded-lg bg-gray-100 dark:bg-gray-800 p-0.5 sm:p-1 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 shadow-inner"
       dir="rtl"
     >
       <button
         className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-4 rounded-md transition-colors duration-200 ${
           isDepartmentActive
-            ? "bg-white shadow text-indigo-700"
-            : "hover:bg-gray-200"
+            ? "bg-white dark:bg-gray-900 shadow text-indigo-700 dark:text-indigo-300"
+            : "hover:bg-gray-200 dark:hover:bg-gray-700"
         }`}
         onClick={() => onValueChange("department")}
       >
@@ -30,8 +30,8 @@ const ToggleFilter: React.FC<ToggleFilterProps> = ({
       <button
         className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-4 rounded-md transition-colors duration-200 ${
           isSemesterActive
-            ? "bg-white shadow text-indigo-700"
-            : "hover:bg-gray-200"
+            ? "bg-white dark:bg-gray-900 shadow text-indigo-700 dark:text-indigo-300"
+            : "hover:bg-gray-200 dark:hover:bg-gray-700"
         }`}
         onClick={() => onValueChange("semester")}
       >

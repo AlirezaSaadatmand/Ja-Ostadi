@@ -27,16 +27,14 @@ const RequireAuth = ({ children }: { children: ReactNode }) => {
   if (!hasHydrated || checking) return <FullScreenLoader />;
 
   if (!isAuthenticated) {
-    return (
-      <Navigate to="/auth" replace state={{ from: location.pathname }} />
-    );
+    return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
   }
 
   return <>{children}</>;
 };
 
 const FullScreenLoader = () => (
-  <div className="flex min-h-screen items-center justify-center bg-[#FBF8F3]">
+  <div className="flex min-h-screen items-center justify-center bg-[#FBF8F3] dark:bg-gray-950">
     <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#AB8A58] border-t-transparent" />
   </div>
 );

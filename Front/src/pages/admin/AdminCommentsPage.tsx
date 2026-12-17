@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useAuthStore } from "../../store/auth/useAuthStore";
 import { useAdminCommentStore } from "../../store/admin/useAdminCommentStore";
+import ThemeToggle from "../../components/common/ThemeToggle";
 import type { AdminComment, CommentStatus } from "../../types";
 
 const STATUS_META: Record<
@@ -28,17 +29,20 @@ const STATUS_META: Record<
 > = {
   pending: {
     label: "در انتظار",
-    badge: "bg-amber-50 text-amber-700 border-amber-200",
+    badge:
+      "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-500/30",
     dot: "bg-amber-500",
   },
   approved: {
     label: "تایید شده",
-    badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    badge:
+      "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30",
     dot: "bg-emerald-500",
   },
   rejected: {
     label: "رد شده",
-    badge: "bg-rose-50 text-rose-700 border-rose-200",
+    badge:
+      "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-500/30",
     dot: "bg-rose-500",
   },
 };
@@ -53,38 +57,38 @@ const StatCard: React.FC<{
 }> = ({ label, value, icon: Icon, tone, active, onClick }) => {
   const tones = {
     amber: {
-      bg: "bg-amber-50",
-      text: "text-amber-700",
+      bg: "bg-amber-50 dark:bg-amber-500/10",
+      text: "text-amber-700 dark:text-amber-300",
       ring: "ring-amber-400",
       hover: "hover:border-amber-300",
     },
     emerald: {
-      bg: "bg-emerald-50",
-      text: "text-emerald-700",
+      bg: "bg-emerald-50 dark:bg-emerald-500/10",
+      text: "text-emerald-700 dark:text-emerald-300",
       ring: "ring-emerald-400",
       hover: "hover:border-emerald-300",
     },
     rose: {
-      bg: "bg-rose-50",
-      text: "text-rose-700",
+      bg: "bg-rose-50 dark:bg-rose-500/10",
+      text: "text-rose-700 dark:text-rose-300",
       ring: "ring-rose-400",
       hover: "hover:border-rose-300",
     },
     gray: {
-      bg: "bg-gray-100",
-      text: "text-gray-700",
+      bg: "bg-gray-100 dark:bg-gray-800",
+      text: "text-gray-700 dark:text-gray-300",
       ring: "ring-gray-400",
-      hover: "hover:border-gray-300",
+      hover: "hover:border-gray-300 dark:hover:border-gray-600",
     },
   }[tone];
 
   return (
     <button
       onClick={onClick}
-      className={`bg-white rounded-2xl border p-4 sm:p-5 text-right transition-all flex items-center gap-4 ${
+      className={`bg-white dark:bg-gray-900 rounded-2xl border p-4 sm:p-5 text-right transition-all flex items-center gap-4 ${
         active
           ? `border-transparent ring-2 ${tones.ring}`
-          : `border-gray-200 ${tones.hover} hover:shadow-sm`
+          : `border-gray-200 dark:border-gray-700 ${tones.hover} hover:shadow-sm`
       }`}
     >
       <div
@@ -93,8 +97,10 @@ const StatCard: React.FC<{
         <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${tones.text}`} />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs sm:text-sm text-gray-500 truncate">{label}</p>
-        <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-0.5">
+        <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate">
+          {label}
+        </p>
+        <p className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mt-0.5">
           {value.toLocaleString("fa-IR")}
         </p>
       </div>
@@ -103,15 +109,15 @@ const StatCard: React.FC<{
 };
 
 const SkeletonCard: React.FC = () => (
-  <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 animate-pulse">
+  <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 sm:p-5 animate-pulse">
     <div className="flex flex-wrap items-center gap-2 mb-3">
-      <div className="h-5 w-20 bg-gray-200 rounded-md" />
-      <div className="h-4 w-24 bg-gray-100 rounded-md" />
-      <div className="h-4 w-32 bg-gray-100 rounded-md" />
+      <div className="h-5 w-20 bg-gray-200 dark:bg-gray-700 rounded-md" />
+      <div className="h-4 w-24 bg-gray-100 dark:bg-gray-800 rounded-md" />
+      <div className="h-4 w-32 bg-gray-100 dark:bg-gray-800 rounded-md" />
     </div>
     <div className="space-y-2">
-      <div className="h-4 bg-gray-100 rounded w-full" />
-      <div className="h-4 bg-gray-100 rounded w-4/5" />
+      <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded w-full" />
+      <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded w-4/5" />
     </div>
   </div>
 );
@@ -128,8 +134,8 @@ const Toast: React.FC<{
 
   const styles =
     type === "success"
-      ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-      : "bg-rose-50 border-rose-200 text-rose-800";
+      ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300"
+      : "bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/30 text-rose-800 dark:text-rose-300";
 
   return (
     <div
@@ -167,45 +173,45 @@ const DeleteConfirmModal: React.FC<{
       dir="rtl"
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-md"
+        className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-6">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0">
-              <Trash2 className="w-6 h-6 text-rose-600" />
+            <div className="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-500/20 flex items-center justify-center flex-shrink-0">
+              <Trash2 className="w-6 h-6 text-rose-600 dark:text-rose-400" />
             </div>
             <div className="flex-1">
-              <h3 className="text-lg font-bold text-gray-900">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
                 حذف این نظر؟
               </h3>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                 این عملیات قابل بازگشت نیست. آیا مطمئن هستید؟
               </p>
             </div>
           </div>
 
           {comment.username && (
-            <p className="mt-4 text-xs text-gray-500">
+            <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">
               نویسنده:{" "}
-              <span className="font-medium text-gray-700">
+              <span className="font-medium text-gray-700 dark:text-gray-300">
                 {comment.username}
               </span>
             </p>
           )}
 
-          <div className="mt-3 p-3 bg-gray-50 border border-gray-200 rounded-xl">
-            <p className="text-sm text-gray-700 line-clamp-3 whitespace-pre-wrap">
+          <div className="mt-3 p-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl">
+            <p className="text-sm text-gray-700 dark:text-gray-300 line-clamp-3 whitespace-pre-wrap">
               {comment.content}
             </p>
           </div>
         </div>
 
-        <div className="flex gap-2 p-4 border-t border-gray-200">
+        <div className="flex gap-2 p-4 border-t border-gray-200 dark:border-gray-700">
           <button
             onClick={onCancel}
             disabled={isDeleting}
-            className="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition-colors text-sm disabled:opacity-50"
+            className="flex-1 px-4 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-sm disabled:opacity-50"
           >
             انصراف
           </button>
@@ -350,7 +356,7 @@ const AdminCommentsPage: React.FC = () => {
   const grandTotal = counts.pending + counts.approved + counts.rejected;
 
   return (
-    <div className="min-h-screen bg-gray-50" dir="rtl">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950" dir="rtl">
       {toast && (
         <Toast
           message={toast.message}
@@ -359,38 +365,39 @@ const AdminCommentsPage: React.FC = () => {
         />
       )}
 
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-30">
+      <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
-              <ShieldCheck className="w-5 h-5 text-amber-600" />
+            <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+              <ShieldCheck className="w-5 h-5 text-amber-600 dark:text-amber-400" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-bold text-gray-900 truncate">
+              <h1 className="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100 truncate">
                 پنل مدیریت نظرات
               </h1>
-              <p className="text-xs text-gray-500 hidden sm:block">
+              <p className="text-xs text-gray-500 dark:text-gray-400 hidden sm:block">
                 بررسی، تایید و مدیریت نظرات دانشجویان
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+            <ThemeToggle />
             <button
               onClick={handleRefresh}
               disabled={isLoading}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors disabled:opacity-50"
               title="بروزرسانی"
             >
               <RefreshCw
-                className={`w-5 h-5 text-gray-600 ${
+                className={`w-5 h-5 text-gray-600 dark:text-gray-400 ${
                   isLoading ? "animate-spin" : ""
                 }`}
               />
             </button>
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors"
             >
               <LogOut className="w-4 h-4" />
               <span className="hidden sm:inline">خروج</span>
@@ -435,22 +442,22 @@ const AdminCommentsPage: React.FC = () => {
           />
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-200 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="relative flex-1">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 pointer-events-none" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="جستجو با نام کاربری یا شناسه استاد..."
-              className="w-full pr-10 pl-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+              className="w-full pr-10 pl-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm("")}
-                className="absolute left-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100 rounded"
+                className="absolute left-2 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded"
               >
-                <X className="w-3.5 h-3.5 text-gray-500" />
+                <X className="w-3.5 h-3.5 text-gray-500 dark:text-gray-400" />
               </button>
             )}
           </div>
@@ -463,7 +470,7 @@ const AdminCommentsPage: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium border transition-colors ${
                   statusFilter === f.value
                     ? "bg-amber-600 text-white border-amber-600 shadow-sm"
-                    : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
+                    : "bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800"
                 }`}
               >
                 {f.label}
@@ -473,7 +480,7 @@ const AdminCommentsPage: React.FC = () => {
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 bg-rose-50 border border-rose-200 text-rose-700 px-4 py-3 rounded-xl text-sm">
+          <div className="flex items-center gap-2 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 px-4 py-3 rounded-xl text-sm">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />
             <span>{error}</span>
           </div>
@@ -539,7 +546,7 @@ const CommentCard: React.FC<{
   const initial = comment.username?.charAt(0)?.toUpperCase() ?? "؟";
 
   return (
-    <article className="bg-white rounded-2xl border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all p-4 sm:p-5">
+    <article className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-sm transition-all p-4 sm:p-5">
       <div className="flex flex-col lg:flex-row lg:items-start gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3">
@@ -550,53 +557,56 @@ const CommentCard: React.FC<{
               {meta.label}
             </span>
 
-            <span className="inline-flex items-center gap-1.5 text-xs text-gray-500">
-              <span className="w-5 h-5 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-[10px] font-bold text-amber-700">
+            <span className="inline-flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+              <span className="w-5 h-5 rounded-full bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 flex items-center justify-center text-[10px] font-bold text-amber-700 dark:text-amber-300">
                 {initial}
               </span>
               <span>
                 نویسنده:{" "}
-                <span className="font-medium text-gray-700">
+                <span className="font-medium text-gray-700 dark:text-gray-300">
                   {comment.username || "نامشخص"}
                 </span>
               </span>
             </span>
 
-            <span className="text-xs text-gray-400">•</span>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-400 dark:text-gray-500">•</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               شناسه استاد:{" "}
-              <span className="font-medium text-gray-700">
+              <span className="font-medium text-gray-700 dark:text-gray-300">
                 {comment.instructor_id}
               </span>
             </span>
-            <span className="text-xs text-gray-400">•</span>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-400 dark:text-gray-500">•</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               نام استاد:{" "}
-              <span className="font-medium text-gray-700">
+              <span className="font-medium text-gray-700 dark:text-gray-300">
                 {comment.instructor_name}
               </span>
             </span>
-            <span className="text-xs text-gray-400">•</span>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-400 dark:text-gray-500">•</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               {formatDate(comment.created_at)}
             </span>
           </div>
 
-          <p className="text-sm sm:text-base text-gray-800 leading-relaxed whitespace-pre-wrap break-words">
+          <p className="text-sm sm:text-base text-gray-800 dark:text-gray-200 leading-relaxed whitespace-pre-wrap break-words">
             {comment.content}
           </p>
 
-          <p className="text-xs text-gray-400 mt-3 font-mono" dir="ltr">
+          <p
+            className="text-xs text-gray-400 dark:text-gray-500 mt-3 font-mono"
+            dir="ltr"
+          >
             {comment.ip_address}
           </p>
         </div>
 
-        <div className="flex lg:flex-col gap-2 flex-shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-r lg:pr-4 border-gray-100">
+        <div className="flex lg:flex-col gap-2 flex-shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-r lg:pr-4 border-gray-100 dark:border-gray-800">
           {comment.status !== "approved" && (
             <button
               onClick={onApprove}
               disabled={isActing}
-              className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-sm font-medium border border-emerald-200 transition-colors disabled:opacity-50 min-w-[90px]"
+              className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-50 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 rounded-lg text-sm font-medium border border-emerald-200 dark:border-emerald-500/30 transition-colors disabled:opacity-50 min-w-[90px]"
             >
               {isActing ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -612,7 +622,7 @@ const CommentCard: React.FC<{
             <button
               onClick={onReject}
               disabled={isActing}
-              className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-sm font-medium border border-amber-200 transition-colors disabled:opacity-50 min-w-[90px]"
+              className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 rounded-lg text-sm font-medium border border-amber-200 dark:border-amber-500/30 transition-colors disabled:opacity-50 min-w-[90px]"
             >
               <XCircle className="w-4 h-4" />
               رد
@@ -621,7 +631,7 @@ const CommentCard: React.FC<{
           <button
             onClick={onDelete}
             disabled={isActing}
-            className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-gray-50 hover:bg-rose-50 text-gray-600 hover:text-rose-600 rounded-lg text-sm font-medium border border-gray-200 hover:border-rose-200 transition-colors disabled:opacity-50 min-w-[90px]"
+            className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-gray-50 dark:bg-gray-800 hover:bg-rose-50 dark:hover:bg-rose-500/10 text-gray-600 dark:text-gray-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg text-sm font-medium border border-gray-200 dark:border-gray-700 hover:border-rose-200 dark:hover:border-rose-500/30 transition-colors disabled:opacity-50 min-w-[90px]"
           >
             <Trash2 className="w-4 h-4" />
             حذف
@@ -636,14 +646,14 @@ const EmptyState: React.FC<{ hasSearch: boolean; onReset: () => void }> = ({
   hasSearch,
   onReset,
 }) => (
-  <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center">
-    <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
-      <Inbox className="w-8 h-8 text-gray-400" />
+  <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 p-12 text-center">
+    <div className="w-16 h-16 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mx-auto mb-4">
+      <Inbox className="w-8 h-8 text-gray-400 dark:text-gray-500" />
     </div>
-    <h3 className="text-base font-semibold text-gray-800 mb-1">
+    <h3 className="text-base font-semibold text-gray-800 dark:text-gray-200 mb-1">
       {hasSearch ? "نتیجه‌ای یافت نشد" : "هیچ نظری اینجا نیست"}
     </h3>
-    <p className="text-sm text-gray-500">
+    <p className="text-sm text-gray-500 dark:text-gray-400">
       {hasSearch
         ? "عبارت جستجو را تغییر دهید یا فیلتر را پاک کنید."
         : "وقتی نظری مطابق این فیلتر ثبت شود، اینجا نمایش داده می‌شود."}
@@ -651,7 +661,7 @@ const EmptyState: React.FC<{ hasSearch: boolean; onReset: () => void }> = ({
     {hasSearch && (
       <button
         onClick={onReset}
-        className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-lg transition-colors"
+        className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 rounded-lg transition-colors"
       >
         <X className="w-4 h-4" />
         پاک کردن جستجو
@@ -671,18 +681,19 @@ const Pagination: React.FC<{
     <button
       onClick={onPrev}
       disabled={page <= 1 || isLoading}
-      className="inline-flex items-center gap-1 px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      className="inline-flex items-center gap-1 px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
     >
       <ChevronRight className="w-4 h-4" />
       قبلی
     </button>
-    <span className="text-sm text-gray-600 px-3 tabular-nums">
-      صفحه {page.toLocaleString("fa-IR")} از {totalPages.toLocaleString("fa-IR")}
+    <span className="text-sm text-gray-600 dark:text-gray-400 px-3 tabular-nums">
+      صفحه {page.toLocaleString("fa-IR")} از{" "}
+      {totalPages.toLocaleString("fa-IR")}
     </span>
     <button
       onClick={onNext}
       disabled={page >= totalPages || isLoading}
-      className="inline-flex items-center gap-1 px-3 py-2 bg-white border border-gray-300 rounded-lg text-sm hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      className="inline-flex items-center gap-1 px-3 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
     >
       بعدی
       <ChevronLeft className="w-4 h-4" />

@@ -15,17 +15,17 @@ const DayMealsSection: React.FC = () => {
   const sections = [
     {
       title: "صبحانه",
-      icon: <Coffee className="w-4 h-4 text-yellow-600" />,
+      icon: <Coffee className="w-4 h-4 text-yellow-600 dark:text-yellow-400" />,
       meals: selectedDay.breakfast,
     },
     {
       title: "ناهار",
-      icon: <Soup className="w-4 h-4 text-green-600" />,
+      icon: <Soup className="w-4 h-4 text-green-600 dark:text-green-400" />,
       meals: selectedDay.lunch,
     },
     {
       title: "شام",
-      icon: <Moon className="w-4 h-4 text-indigo-600" />,
+      icon: <Moon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />,
       meals: selectedDay.dinner,
     },
   ];
@@ -33,7 +33,7 @@ const DayMealsSection: React.FC = () => {
   return (
     <>
       <div
-        className="bg-white shadow-md w-full max-w-md mx-auto p-5 pt-3 border-b mt-10 border-gray-200 rounded-b-3xl"
+        className="bg-white dark:bg-gray-900 shadow-md w-full max-w-md mx-auto p-5 pt-3 border-b mt-10 border-gray-200 dark:border-gray-700 rounded-b-3xl"
         style={{
           height: "60vh",
           overflowY: "auto",
@@ -43,10 +43,10 @@ const DayMealsSection: React.FC = () => {
         }}
       >
         <div className="flex justify-center">
-          <div className="w-16 h-1.5 bg-gray-300 rounded-full mb-3" />
+          <div className="w-16 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full mb-3" />
         </div>
 
-        <h2 className="font-bold text-lg text-gray-900 text-center mb-4">
+        <h2 className="font-bold text-lg text-gray-900 dark:text-gray-100 text-center mb-4">
           {selectedDay.day}
         </h2>
 
@@ -89,20 +89,24 @@ const MealSection: React.FC<MealSectionProps> = ({
     <div className="mb-5 border-t pt-3">
       <div className="flex items-center space-x-2 space-x-reverse mb-2">
         {icon}
-        <h3 className="font-semibold text-gray-800 text-sm">{title}</h3>
+        <h3 className="font-semibold text-gray-800 dark:text-gray-200 text-sm">
+          {title}
+        </h3>
       </div>
 
       <div className="grid grid-cols-1 gap-2">
         {meals.map((meal, idx) => (
           <div
             key={idx}
-            className="flex justify-between items-center bg-gray-50 p-3 rounded-xl shadow-sm border border-gray-100 cursor-pointer hover:bg-gray-100 transition"
+            className="flex justify-between items-center bg-gray-50 dark:bg-gray-800 p-3 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition"
             onClick={() => onMealClick(meal)}
           >
             <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-700">{meal.name}</span>
+              <span className="text-sm text-gray-700 dark:text-gray-300">
+                {meal.name}
+              </span>
             </div>
-            <ChevronLeft className="w-4 h-4 text-gray-400" />
+            <ChevronLeft className="w-4 h-4 text-gray-400 dark:text-gray-500" />
           </div>
         ))}
       </div>

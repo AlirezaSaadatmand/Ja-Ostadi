@@ -92,28 +92,31 @@ const RoomsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 md:pt-24 lg:pt-28" dir="rtl">
+    <div
+      className="min-h-screen bg-gray-100 dark:bg-gray-950 md:pt-24 lg:pt-28"
+      dir="rtl"
+    >
       <Header />
-      <div className="block md:hidden bg-white shadow-sm border-b mt-16">
+      <div className="block md:hidden bg-white dark:bg-gray-900 shadow-sm border-b mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 text-center ">
-          <h1 className="text-2xl sm:text-4xl font-bold text-gray-900">
+          <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100">
             برنامه کلاس‌ها
           </h1>
-          <p className="text-gray-600 text-lg sm:text-xl">
+          <p className="text-gray-600 dark:text-gray-400 text-lg sm:text-xl">
             نمایش برنامه کلاسی بر اساس کلاس
           </p>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
-        <div className="bg-white rounded-xl shadow-md p-4 sm:p-6 mb-6">
-          <h2 className="text-lg sm:text-2xl font-semibold text-gray-900 text-center mb-6">
+        <div className="bg-white dark:bg-gray-900 rounded-xl shadow-md p-4 sm:p-6 mb-6">
+          <h2 className="text-lg sm:text-2xl font-semibold text-gray-900 dark:text-gray-100 text-center mb-6">
             انتخاب کلاس
           </h2>
 
           <div className="w-full sm:w-1/2 mx-auto">
             <label
               htmlFor="room-search"
-              className="block text-xs sm:text-sm font-medium text-gray-700 mb-2"
+              className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
             >
               جستجوی کلاس
             </label>
@@ -121,7 +124,7 @@ const RoomsPage = () => {
               <input
                 id="room-search"
                 type="search"
-                className="block w-full rounded-md border border-gray-300 p-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                className="block w-full rounded-md border border-gray-300 dark:border-gray-600 p-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
                 placeholder="شماره کلاس، ساختمان یا نوع فضا..."
                 value={roomQuery}
                 onChange={(event) => setRoomQuery(event.target.value)}
@@ -131,14 +134,14 @@ const RoomsPage = () => {
             </div>
             <label
               htmlFor="room-select"
-              className="block text-xs sm:text-sm font-medium text-gray-700 mb-2"
+              className="block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
             >
               کلاس:
             </label>
 
             <select
               id="room-select"
-              className="block w-full text-sm border border-gray-300 rounded-md p-2"
+              className="block w-full text-sm border border-gray-300 dark:border-gray-600 rounded-md p-2"
               value={selectionVisible ? (selectedRoomId ?? "") : ""}
               onChange={handleRoomChange}
               disabled={filteredRooms.length === 0}
@@ -162,7 +165,10 @@ const RoomsPage = () => {
                 </optgroup>
               ))}
             </select>
-            <p className="mt-2 text-xs text-gray-500" role="status">
+            <p
+              className="mt-2 text-xs text-gray-500 dark:text-gray-400"
+              role="status"
+            >
               {rooms.length > 0 &&
                 (roomQuery.trim()
                   ? `${filteredRooms.length.toLocaleString("fa-IR")} کلاس پیدا شد`
@@ -198,7 +204,7 @@ const RoomsPage = () => {
         >
           <h2
             id="room-schedule-title"
-            className="mb-4 text-center text-lg sm:text-2xl font-semibold text-gray-900"
+            className="mb-4 text-center text-lg sm:text-2xl font-semibold text-gray-900 dark:text-gray-100"
           >
             {unavailablePlanRoom
               ? unavailablePlanRoom.number
@@ -211,7 +217,7 @@ const RoomsPage = () => {
 
           {unavailablePlanRoom && (
             <div
-              className="rounded-xl bg-white p-8 text-center text-gray-500"
+              className="rounded-xl bg-white dark:bg-gray-900 p-8 text-center text-gray-500 dark:text-gray-400"
               role="status"
             >
               {unavailablePlanRoom.number
@@ -221,13 +227,16 @@ const RoomsPage = () => {
           )}
 
           {!unavailablePlanRoom && scheduleLoading && (
-            <div className="text-center py-10 text-gray-600">
+            <div className="text-center py-10 text-gray-600 dark:text-gray-400">
               در حال بارگذاری اطلاعات...
             </div>
           )}
 
           {!unavailablePlanRoom && error && (
-            <div className="text-center py-12 text-red-600" role="alert">
+            <div
+              className="text-center py-12 text-red-600 dark:text-red-400"
+              role="alert"
+            >
               خطا: {error}
             </div>
           )}
@@ -236,7 +245,7 @@ const RoomsPage = () => {
             !scheduleLoading &&
             !error &&
             roomSchedule.length === 0 && (
-              <div className="text-center py-12 text-gray-500">
+              <div className="text-center py-12 text-gray-500 dark:text-gray-400">
                 هیچ برنامه‌ای برای این کلاس یافت نشد.
               </div>
             )}

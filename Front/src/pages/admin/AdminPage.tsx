@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { MessageSquare } from "lucide-react";
+import ThemeToggle from "../../components/common/ThemeToggle";
 
 export default function AdminPage() {
   const navigate = useNavigate();
@@ -7,13 +8,16 @@ export default function AdminPage() {
   return (
     <div
       dir="rtl"
-      className="relative min-h-screen bg-[#FBF8F3] font-sans"
+      className="relative min-h-screen bg-[#FBF8F3] dark:bg-gray-950 font-sans"
     >
+      <div className="absolute top-4 left-4">
+        <ThemeToggle />
+      </div>
       <main className="mx-auto max-w-3xl px-4 sm:px-6 pt-24 pb-16">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-100 mb-2">
           پنل مدیریت
         </h1>
-        <p className="text-sm sm:text-base text-gray-600 mb-8">
+        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-8">
           به پنل مدیریت خوش آمدی.
         </p>
 

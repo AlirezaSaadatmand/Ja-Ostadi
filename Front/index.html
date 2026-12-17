@@ -7,6 +7,27 @@
     <meta name="theme-color" content="#4f46e5" />
     <link rel="manifest" href="./manifest.json" />
     <title>Ja Ostadi! | !جا استادی</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+          if (dark) {
+            document.documentElement.classList.add("dark");
+            document.documentElement.style.colorScheme = "dark";
+            document
+              .querySelector('meta[name="theme-color"]')
+              .setAttribute("content", "#030712");
+          }
+        } catch (error) {
+          /* ignore */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

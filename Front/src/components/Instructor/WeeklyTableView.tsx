@@ -75,10 +75,10 @@ const WeeklyTableView: React.FC = () => {
   return (
     <div className="p-2 sm:p-4 lg:p-8 w-full" dir="rtl">
       <div className="mb-4 text-center">
-        <h3 className="text-base sm:text-lg lg:text-2xl font-semibold text-gray-900">
+        <h3 className="text-base sm:text-lg lg:text-2xl font-semibold text-gray-900 dark:text-gray-100">
           {currentSemester}
         </h3>
-        <p className="text-gray-600 mt-1 text-xs sm:text-sm lg:text-base">
+        <p className="text-gray-600 dark:text-gray-400 mt-1 text-xs sm:text-sm lg:text-base">
           مشاهده برنامه کلاس‌ها
         </p>
       </div>
@@ -88,16 +88,16 @@ const WeeklyTableView: React.FC = () => {
         minWidth={1120}
         className="text-center"
       >
-        <table className="w-full table-fixed border-collapse bg-white rounded-lg overflow-hidden shadow-sm">
+        <table className="w-full table-fixed border-collapse bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm">
           <thead>
-            <tr className="bg-gray-50">
-              <th className="p-2 text-right font-semibold text-gray-700 border-b border-gray-200 text-xs sm:text-sm">
+            <tr className="bg-gray-50 dark:bg-gray-800">
+              <th className="p-2 text-right font-semibold text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 text-xs sm:text-sm">
                 روز / ساعت
               </th>
               {DEFAULT_TIME_SLOTS.map((slot) => (
                 <th
                   key={slot.key}
-                  className="p-1 sm:p-2 text-center font-semibold text-gray-700 border-b border-gray-200 text-[10px] sm:text-sm"
+                  className="p-1 sm:p-2 text-center font-semibold text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 text-[10px] sm:text-sm"
                 >
                   {slot.label}
                 </th>
@@ -107,8 +107,11 @@ const WeeklyTableView: React.FC = () => {
 
           <tbody>
             {DEFAULT_DAYS.map((day) => (
-              <tr key={day} className="hover:bg-gray-50 transition-colors">
-                <td className="p-1 sm:p-2 font-medium text-gray-600 bg-gray-50/50 border-b border-gray-200 text-[10px] sm:text-sm">
+              <tr
+                key={day}
+                className="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              >
+                <td className="p-1 sm:p-2 font-medium text-gray-600 dark:text-gray-400 bg-gray-50/50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700 text-[10px] sm:text-sm">
                   {day}
                 </td>
 
@@ -117,22 +120,22 @@ const WeeklyTableView: React.FC = () => {
                   return (
                     <td
                       key={`${day}-${slot.key}`}
-                      className="h-16 sm:h-20 border-b border-gray-200 border-l relative"
+                      className="h-16 sm:h-20 border-b border-gray-200 dark:border-gray-700 border-l relative"
                     >
                       {cell ? (
                         <div
                           data-table-cell-content
-                          className="absolute inset-0.5 bg-indigo-100 border border-indigo-300 rounded-md p-0.5 sm:p-1 flex flex-col justify-center"
+                          className="absolute inset-0.5 bg-indigo-100 dark:bg-indigo-500/20 border border-indigo-300 dark:border-indigo-500/40 rounded-md p-0.5 sm:p-1 flex flex-col justify-center"
                         >
                           <div
                             data-table-text
-                            className="text-[9px] sm:text-xs font-semibold text-indigo-900 truncate sm:pb1 lg:pb-2 text-center"
+                            className="text-[9px] sm:text-xs font-semibold text-indigo-900 dark:text-indigo-200 truncate sm:pb1 lg:pb-2 text-center"
                           >
                             {cell.course.name}
                           </div>
                           <div
                             data-table-text
-                            className="text-[8px] sm:text-xs text-indigo-700 truncate text-center"
+                            className="text-[8px] sm:text-xs text-indigo-700 dark:text-indigo-300 truncate text-center"
                           >
                             {cell.timeEntry.room || ""}
                           </div>
